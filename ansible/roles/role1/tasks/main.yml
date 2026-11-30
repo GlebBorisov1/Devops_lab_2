@@ -1,0 +1,17 @@
+---
+# Главный файл задач роли: подключает подзадачи и назначает теги.
+- name: Установка Docker и Docker Compose
+  ansible.builtin.import_tasks: subtasks/install_docker.yml
+  tags: [deploy]
+
+- name: Клонирование репозиториев
+  ansible.builtin.import_tasks: subtasks/clone_repos.yml
+  tags: [deploy]
+
+- name: Запуск микросервисов
+  ansible.builtin.import_tasks: subtasks/start.yml
+  tags: [start]
+
+- name: Остановка микросервисов
+  ansible.builtin.import_tasks: subtasks/stop.yml
+  tags: [never, stop]

@@ -1,0 +1,17 @@
+---
+- name: Собрать и запустить контейнеры через Docker Compose
+  ansible.builtin.command:
+    cmd: docker compose up -d --build
+    chdir: "{{ compose_dir }}"
+  register: compose_up
+
+- name: Статус контейнеров
+  ansible.builtin.command:
+    cmd: docker compose ps
+    chdir: "{{ compose_dir }}"
+  register: compose_ps
+  changed_when: false
+
+- name: Вывести статус контейнеров
+  ansible.builtin.debug:
+    var: compose_ps.stdout_lines

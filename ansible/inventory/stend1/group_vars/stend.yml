@@ -1,0 +1,4 @@
+---
+# Каталог на ноде, куда клонируются репозитории
+app_root: /opt/data-sender
+frontend_port: 8080

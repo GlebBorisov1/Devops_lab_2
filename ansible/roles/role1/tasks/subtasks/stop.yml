@@ -1,0 +1,17 @@
+---
+- name: Остановить контейнеры через Docker Compose
+  ansible.builtin.command:
+    cmd: docker compose down
+    chdir: "{{ compose_dir }}"
+  register: compose_down
+
+- name: Проверить, что контейнеры остановлены
+  ansible.builtin.command:
+    cmd: docker compose ps -a
+    chdir: "{{ compose_dir }}"
+  register: compose_ps
+  changed_when: false
+
+- name: Вывести список контейнеров
+  ansible.builtin.debug:
+    var: compose_ps.stdout_lines

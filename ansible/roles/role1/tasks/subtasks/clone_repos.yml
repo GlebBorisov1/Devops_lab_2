@@ -1,0 +1,51 @@
+---
+# Клонирование frontend, backend и DevOps рядом друг с другом:
+# docker-compose.yml собирает образы из ../backend и ../frontend.
+- name: Создать корневой каталог приложения
+  ansible.builtin.file:
+    path: "{{ app_root }}"
+    state: directory
+    owner: "{{ app_user }}"
+    group: "{{ app_user }}"
+    mode: "0755"
+
+- name: Клонировать backend (тег v2.0)
+  ansible.builtin.git:
+    repo: "{{ backend_repo }}"
+    dest: "{{ app_root }}/backend"
+    version: "{{ backend_version }}"
+    force: true
+    update: true
+    accept_hostkey: true
+  become: true
+  become_user: "{{ app_user }}"
+
+- name: Клонировать frontend (тег v2.0)
+  ansible.builtin.git:
+    repo: "{{ frontend_repo }}"
+    dest: "{{ app_root }}/frontend"
+    version: "{{ frontend_version }}"
+    force: true
+    update: true
+    accept_hostkey: true
+  become: true
+  become_user: "{{ app_user }}"
+
+- name: Клонировать DevOps-репозиторий (docker-compose.yml)
+  ansible.builtin.git:
+    repo: "{{ devops_repo }}"
+    dest: "{{ app_root }}/DevOps"
+    version: "{{ devops_version }}"
+    force: true
+    update: true
+    accept_hostkey: true
+  become: true
+  become_user: "{{ app_user }}"
+
+- name: Создать каталог data для bind-mount
+  ansible.builtin.file:
+    path: "{{ compose_dir }}/data"
+    state: directory
+    owner: "{{ app_user }}"
+    group: "{{ app_user }}"
+    mode: "0755"

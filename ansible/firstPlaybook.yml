@@ -1,0 +1,10 @@
+---
+# Главный плейбук: вызывает роль role1 для группы stend.
+#   ansible-playbook firstPlaybook.yml --tags deploy
+#   ansible-playbook firstPlaybook.yml --tags start
+#   ansible-playbook firstPlaybook.yml --tags stop
+- name: Раскатка и управление микросервисами (ЛР № 3)
+  hosts: stend
+  become: true
+  roles:
+    - role1
