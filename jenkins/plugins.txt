@@ -1,0 +1,20 @@
+# Пайплайны (Declarative Pipeline) и визуализация стадий
+workflow-aggregator
+pipeline-stage-view
+
+# Интеграция с Ansible: шаг ansiblePlaybook в Groovy-скрипте
+ansible
+
+# Получение Jenkinsfile из репозитория DevOps
+git
+
+# Хранение SSH-ключа ноды
+credentials-binding
+ssh-credentials
+
+# Конфигурация Jenkins кодом (casc.yaml) и создание джобы
+configuration-as-code
+job-dsl
+
+# Цветной вывод в логе сборки
+ansicolor

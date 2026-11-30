@@ -1,0 +1,50 @@
+# Jenkins Configuration as Code: Jenkins поднимается уже настроенным
+jenkins:
+  systemMessage: "ЛР 4: CI/CD-развёртывание микросервисов через Ansible"
+  numExecutors: 2
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "${JENKINS_ADMIN_ID:-admin}"
+          password: "${JENKINS_ADMIN_PASSWORD:-admin}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+unclassified:
+  location:
+    url: "http://localhost:8081/"
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          # SSH-ключ, которым Ansible подключается к ноде (Docker secret)
+          - basicSSHUserPrivateKey:
+              scope: GLOBAL
+              id: node-ssh
+              username: "${NODE_USER:-ubuntu}"
+              description: "SSH-ключ ноды devops-node"
+              privateKeySource:
+                directEntry:
+                  privateKey: "${readFile:/run/secrets/node_key}"
+
+jobs:
+  - script: |
+      pipelineJob('data-sender-deploy') {
+        description('ЛР 4: подготовка окружения и запуск приложений')
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote {
+                  url('https://github.com/GlebBorisov1/Devops_lab_2.git')
+                }
+                branch('*/main')
+              }
+            }
+            scriptPath('Jenkinsfile')
+          }
+        }
+      }

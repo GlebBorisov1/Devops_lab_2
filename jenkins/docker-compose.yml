@@ -1,0 +1,28 @@
+# Jenkins в Docker: http://localhost:8081
+# пароль администратора — из JENKINS_ADMIN_PASSWORD
+name: jenkins
+
+services:
+  jenkins:
+    build: .
+    image: data-sender-jenkins:lts
+    container_name: data-sender-jenkins
+    ports:
+      - "8081:8080"
+    environment:
+      JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD:-admin}
+      NODE_USER: ubuntu
+    secrets:
+      - node_key
+    volumes:
+      - jenkins_home:/var/jenkins_home
+    restart: unless-stopped
+
+secrets:
+  # приватный SSH-ключ для подключения к ноде (тот же, что у Ansible в ЛР 3)
+  node_key:
+    file: ${HOME}/.ssh/id_ed25519
+
+volumes:
+  jenkins_home:
+    name: data-sender-jenkins-home
