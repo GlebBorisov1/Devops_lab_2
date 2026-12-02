@@ -1,2 +1,2 @@
 [stend]
-host1 ansible_host=192.168.56.10 ansible_user=ubuntu
+host1 ansible_host=192.168.56.9 ansible_user=slave

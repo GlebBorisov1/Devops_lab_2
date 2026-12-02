@@ -1,7 +1,7 @@
 # DevOps — запуск микросервисов через Docker Compose
 
 Репозиторий содержит `docker-compose.yml` для сборки и запуска двух
-микросервисов v2.0:
+микросервисов v2.3:
 
 - **backend** — FastAPI-сервер, хранит данные в `data.txt`;
 - **frontend** — React-приложение, раздаётся nginx'ом.
@@ -25,12 +25,12 @@ projects/
 ## Итоговая структура
 ```bash
 projects/
-├── backend/                 # репозиторий lab 1 (v2.0)
+├── backend/                 # репозиторий lab 1 (v2.3)
 │   ├── Dockerfile           ← новый
 │   ├── .dockerignore        ← новый
 │   ├── server.py            # +1 строка (env для DATA_FILE_PATH)
 │   └── requirements.txt
-├── frontend/                # репозиторий lab 1 (v2.0)
+├── frontend/                # репозиторий lab 1 (v2.3)
 │   ├── Dockerfile           ← новый
 │   ├── .dockerignore        ← новый
 │   ├── nginx.conf           ← новый

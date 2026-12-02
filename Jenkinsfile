@@ -9,9 +9,9 @@ pipeline {
         disableConcurrentBuilds()
     }
     parameters {
-        string(name: 'BACKEND_VERSION', defaultValue: 'v2.0',
+        string(name: 'BACKEND_VERSION', defaultValue: 'v2.3',
                description: 'Тег репозитория backend')
-        string(name: 'FRONTEND_VERSION', defaultValue: 'v2.1',
+        string(name: 'FRONTEND_VERSION', defaultValue: 'v2.3',
                description: 'Тег репозитория frontend')
     }
     environment {

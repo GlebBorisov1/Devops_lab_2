@@ -1,10 +1,10 @@
 ---
 # Репозитории микросервисов и их версии
 backend_repo: "https://github.com/GlebBorisov1/DevOps_lab_1_backend.git"
-backend_version: v2.0
+backend_version: v2.3
 
 frontend_repo: "https://github.com/GlebBorisov1/DevOps_lab_1_frontend.git"
-frontend_version: v2.1
+frontend_version: v2.3
 
 devops_repo: "https://github.com/GlebBorisov1/Devops_lab_2.git"
 devops_version: main

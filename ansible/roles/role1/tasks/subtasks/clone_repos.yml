@@ -9,7 +9,7 @@
     group: "{{ app_user }}"
     mode: "0755"
 
-- name: Клонировать backend (тег v2.0)
+- name: Клонировать backend (тег v2.3)
   ansible.builtin.git:
     repo: "{{ backend_repo }}"
     dest: "{{ app_root }}/backend"
@@ -20,7 +20,7 @@
   become: true
   become_user: "{{ app_user }}"
 
-- name: Клонировать frontend (тег v2.0)
+- name: Клонировать frontend (тег v2.3)
   ansible.builtin.git:
     repo: "{{ frontend_repo }}"
     dest: "{{ app_root }}/frontend"

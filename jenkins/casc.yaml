@@ -24,7 +24,7 @@ credentials:
           - basicSSHUserPrivateKey:
               scope: GLOBAL
               id: node-ssh
-              username: "${NODE_USER:-ubuntu}"
+              username: "${NODE_USER:-slave}"
               description: "SSH-ключ ноды devops-node"
               privateKeySource:
                 directEntry:

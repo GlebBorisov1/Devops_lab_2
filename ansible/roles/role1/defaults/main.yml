@@ -4,8 +4,8 @@ app_root: /opt/app
 compose_dir: "{{ app_root }}/DevOps"
 app_user: "{{ ansible_user }}"
 
-backend_version: v2.0
-frontend_version: v2.0
+backend_version: v2.3
+frontend_version: v2.3
 devops_version: main
 
 docker_packages:
